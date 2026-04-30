@@ -13,34 +13,33 @@
     BoxLayout:
         orientation: "vertical"
         size_hint_y: None
-        height: dp(74)
+        height: dp(80)
         spacing: dp(4)
 
         Label:
             text: "Kenyan License Scanner"
-            font_size: "28sp"
+            font_size: "24sp"
             bold: True
             color: 0.96, 0.97, 0.99, 1
             size_hint_y: None
-            height: self.texture_size[1] + dp(10)
+            height: self.texture_size[1] + dp(5)
 
         Label:
             text: root.status_text
-            color: 0.78, 0.85, 0.92, 1
+            font_size: "14sp"
+            color: (0.13, 0.45, 0.84, 1) if root.is_processing else (0.78, 0.85, 0.92, 1)
             size_hint_y: None
-            height: self.texture_size[1] + dp(8)
+            height: self.texture_size[1] + dp(5)
 
-    BoxLayout:
-        orientation: "vertical"
-        size_hint_y: 0.56
-        padding: dp(10)
+    RelativeLayout:
+        size_hint_y: 0.5
         canvas.before:
             Color:
                 rgba: 0.11, 0.14, 0.20, 1
             RoundedRectangle:
-                pos: self.pos
+                pos: 0, 0
                 size: self.size
-                radius: [18]
+                radius: [12]
 
         Camera:
             id: camera_preview
@@ -49,71 +48,123 @@
             resolution: (1280, 720)
             allow_stretch: True
             keep_ratio: True
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+        # Target Overlay
+        Widget:
+            id: target_overlay
+            size_hint: None, None
+            size: dp(280), dp(180)
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            canvas.after:
+                Color:
+                    rgba: (0.13, 0.45, 0.84, 1) if not root.is_processing else (1, 0.7, 0, 1)
+                Line:
+                    width: dp(2)
+                    rounded_rectangle: (self.x, self.y, self.width, self.height, dp(15))
+                # Corner accents
+                Line:
+                    width: dp(3)
+                    points: [self.x, self.y + dp(30), self.x, self.y, self.x + dp(30), self.y]
+                Line:
+                    width: dp(3)
+                    points: [self.right - dp(30), self.y, self.right, self.y, self.right, self.y + dp(30)]
+                Line:
+                    width: dp(3)
+                    points: [self.right, self.top - dp(30), self.right, self.top, self.right - dp(30), self.top]
+                Line:
+                    width: dp(3)
+                    points: [self.x + dp(30), self.top, self.x, self.top, self.x, self.top - dp(30)]
+
+        # Flash Toggle Button overlaid on camera
+        Button:
+            text: "FLASH"
+            size_hint: None, None
+            size: dp(60), dp(40)
+            pos_hint: {'top': 0.95, 'right': 0.95}
+            background_color: (0.23, 0.27, 0.33, 0.6)
+            on_release: root.toggle_flash()
 
     BoxLayout:
         size_hint_y: None
-        height: dp(48)
-        spacing: dp(10)
+        height: dp(50)
+        spacing: dp(12)
 
         Button:
-            text: "Capture Frame"
-            background_color: 0.13, 0.45, 0.84, 1
+            text: "Single Capture" if not root.is_processing else "Processing..."
+            disabled: root.is_processing
+            background_normal: ""
+            background_color: (0.13, 0.45, 0.84, 1) if not root.is_processing else (0.13, 0.45, 0.84, 0.5)
             on_release: root.capture_license()
+            bold: True
 
-        Button:
-            text: "Clear"
-            background_color: 0.23, 0.27, 0.33, 1
-            on_release: root.clear_results()
+        ToggleButton:
+            id: auto_scan_toggle
+            text: "Auto Scan: OFF" if self.state == 'normal' else "Auto Scan: ON"
+            background_normal: ""
+            background_down: ""
+            background_color: (0.23, 0.27, 0.33, 1) if self.state == 'normal' else (0.13, 0.65, 0.44, 1)
+            on_state: root.toggle_auto_scan(self.state)
 
     BoxLayout:
         orientation: "vertical"
         size_hint_y: None
-        height: dp(96)
+        height: dp(80)
         padding: dp(10)
-        spacing: dp(6)
+        spacing: dp(4)
         canvas.before:
             Color:
                 rgba: 0.11, 0.14, 0.20, 1
             RoundedRectangle:
                 pos: self.pos
                 size: self.size
-                radius: [18]
+                radius: [12]
 
         Label:
-            text: "Detected ID"
+            text: "Detected ID Number"
+            font_size: "12sp"
             color: 0.75, 0.82, 0.9, 1
             size_hint_y: None
-            height: self.texture_size[1] + dp(10)
+            height: self.texture_size[1]
 
         TextInput:
             text: root.id_text
             readonly: True
             multiline: False
-            background_color: 0.15, 0.18, 0.24, 1
+            font_size: "20sp"
+            halign: "center"
+            background_color: 0, 0, 0, 0
             foreground_color: 0.96, 0.97, 0.99, 1
+            canvas.after:
+                Color:
+                    rgba: 0.13, 0.45, 0.84, 1
+                Line:
+                    points: self.x, self.y, self.x + self.width, self.y
+                    width: 1
 
     BoxLayout:
         orientation: "horizontal"
         spacing: dp(10)
-        size_hint_y: 0.34
+        size_hint_y: 0.3
 
         BoxLayout:
             orientation: "vertical"
-            padding: dp(10)
-            spacing: dp(6)
+            padding: dp(8)
+            spacing: dp(4)
             canvas.before:
                 Color:
                     rgba: 0.11, 0.14, 0.20, 1
                 RoundedRectangle:
                     pos: self.pos
                     size: self.size
-                    radius: [18]
+                    radius: [12]
 
             Label:
                 text: "Last Capture"
+                font_size: "11sp"
                 color: 0.75, 0.82, 0.9, 1
                 size_hint_y: None
-                height: self.texture_size[1] + dp(10)
+                height: self.texture_size[1]
 
             Image:
                 source: root.captured_image
@@ -122,28 +173,29 @@
 
         BoxLayout:
             orientation: "vertical"
-            padding: dp(10)
-            spacing: dp(6)
+            padding: dp(8)
+            spacing: dp(4)
             canvas.before:
                 Color:
                     rgba: 0.11, 0.14, 0.20, 1
                 RoundedRectangle:
                     pos: self.pos
                     size: self.size
-                    radius: [18]
+                    radius: [12]
 
             Label:
-                text: "OCR Text"
+                text: "OCR Full Text"
+                font_size: "11sp"
                 color: 0.75, 0.82, 0.9, 1
                 size_hint_y: None
-                height: self.texture_size[1] + dp(10)
+                height: self.texture_size[1]
 
             ScrollView:
                 do_scroll_x: False
-
                 TextInput:
                     text: root.recognized_text
                     readonly: True
                     multiline: True
-                    background_color: 0.15, 0.18, 0.24, 1
-                    foreground_color: 0.96, 0.97, 0.99, 1
+                    font_size: "12sp"
+                    background_color: 0.15, 0.18, 0.24, 0.5
+                    foreground_color: 0.90, 0.90, 0.90, 1
