@@ -1,0 +1,6 @@
+kivy
+plyer
+openpyxl
+pytesseract
+pyjnius
+pillow

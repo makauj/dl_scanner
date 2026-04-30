@@ -1,0 +1,7 @@
+opencv-python
+pytesseract
+pandas
+openpyxl
+python-dotenv
+google-cloud-vision
+pyinstaller

@@ -1,0 +1,149 @@
+<RootLayout>:
+    orientation: "vertical"
+    padding: "16dp"
+    spacing: "14dp"
+
+    canvas.before:
+        Color:
+            rgba: 0.07, 0.09, 0.13, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: "vertical"
+        size_hint_y: None
+        height: dp(74)
+        spacing: dp(4)
+
+        Label:
+            text: "Kenyan License Scanner"
+            font_size: "28sp"
+            bold: True
+            color: 0.96, 0.97, 0.99, 1
+            size_hint_y: None
+            height: self.texture_size[1] + dp(10)
+
+        Label:
+            text: root.status_text
+            color: 0.78, 0.85, 0.92, 1
+            size_hint_y: None
+            height: self.texture_size[1] + dp(8)
+
+    BoxLayout:
+        orientation: "vertical"
+        size_hint_y: 0.56
+        padding: dp(10)
+        canvas.before:
+            Color:
+                rgba: 0.11, 0.14, 0.20, 1
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [18]
+
+        Camera:
+            id: camera_preview
+            play: True
+            index: 0
+            resolution: (1280, 720)
+            allow_stretch: True
+            keep_ratio: True
+
+    BoxLayout:
+        size_hint_y: None
+        height: dp(48)
+        spacing: dp(10)
+
+        Button:
+            text: "Capture Frame"
+            background_color: 0.13, 0.45, 0.84, 1
+            on_release: root.capture_license()
+
+        Button:
+            text: "Clear"
+            background_color: 0.23, 0.27, 0.33, 1
+            on_release: root.clear_results()
+
+    BoxLayout:
+        orientation: "vertical"
+        size_hint_y: None
+        height: dp(96)
+        padding: dp(10)
+        spacing: dp(6)
+        canvas.before:
+            Color:
+                rgba: 0.11, 0.14, 0.20, 1
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [18]
+
+        Label:
+            text: "Detected ID"
+            color: 0.75, 0.82, 0.9, 1
+            size_hint_y: None
+            height: self.texture_size[1] + dp(10)
+
+        TextInput:
+            text: root.id_text
+            readonly: True
+            multiline: False
+            background_color: 0.15, 0.18, 0.24, 1
+            foreground_color: 0.96, 0.97, 0.99, 1
+
+    BoxLayout:
+        orientation: "horizontal"
+        spacing: dp(10)
+        size_hint_y: 0.34
+
+        BoxLayout:
+            orientation: "vertical"
+            padding: dp(10)
+            spacing: dp(6)
+            canvas.before:
+                Color:
+                    rgba: 0.11, 0.14, 0.20, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [18]
+
+            Label:
+                text: "Last Capture"
+                color: 0.75, 0.82, 0.9, 1
+                size_hint_y: None
+                height: self.texture_size[1] + dp(10)
+
+            Image:
+                source: root.captured_image
+                allow_stretch: True
+                keep_ratio: True
+
+        BoxLayout:
+            orientation: "vertical"
+            padding: dp(10)
+            spacing: dp(6)
+            canvas.before:
+                Color:
+                    rgba: 0.11, 0.14, 0.20, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [18]
+
+            Label:
+                text: "OCR Text"
+                color: 0.75, 0.82, 0.9, 1
+                size_hint_y: None
+                height: self.texture_size[1] + dp(10)
+
+            ScrollView:
+                do_scroll_x: False
+
+                TextInput:
+                    text: root.recognized_text
+                    readonly: True
+                    multiline: True
+                    background_color: 0.15, 0.18, 0.24, 1
+                    foreground_color: 0.96, 0.97, 0.99, 1
