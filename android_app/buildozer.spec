@@ -8,12 +8,12 @@ source.include_exts = py,kv,png,jpg,jpeg,ttf
 
 version = 0.1
 
-requirements = python3,kivy,plyer,openpyxl,pytesseract,pyjnius,pillow
+requirements = python3,kivy==2.2.1,plyer,pyjnius,pillow,openpyxl
 
-android.permissions = CAMERA
+android.permissions = CAMERA, READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE
 
 android.enable_androidx = True
-android.gradle_dependencies = com.google.mlkit:text-recognition:16.0.0
+android.gradle_dependencies = com.google.mlkit:text-recognition:16.0.0, com.google.android.gms:play-services-mlkit-text-recognition:19.0.0
 
 orientation = portrait
 
